@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CALL TEA — The Finest Assam Tea</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --chai:    #C67A3C;
+      --deep:    #3B1A08;
+      --steam:   #F5E6D0;
+      --milk:    #FDF6EC;
+      --green:   #4A7C59;
+      --text:    #2A1205;
+      --muted:   #8C6A50;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--milk);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── STEAM ANIMATION ── */
+    @keyframes rise {
+      0%   { transform: translateY(0) scaleX(1); opacity: 0.6; }
+      50%  { transform: translateY(-40px) scaleX(1.3); opacity: 0.3; }
+      100% { transform: translateY(-80px) scaleX(0.8); opacity: 0; }
+    }
+    @keyframes waft {
+      0%,100% { transform: translateX(0); }
+      50%      { transform: translateX(6px); }
+    }
+    @keyframes pour {
+      0%   { height: 0; opacity: 0; }
+      100% { height: 120px; opacity: 1; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0%,100% { opacity: 0.6; }
+      50%      { opacity: 1; }
+    }
+    @keyframes floatLeaf {
+      0%,100% { transform: translateY(0) rotate(-8deg); }
+      50%      { transform: translateY(-12px) rotate(8deg); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(253,246,236,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(198,122,60,0.15);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(59,26,8,0.1); }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900;
+      color: var(--deep);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--chai); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--chai); }
+    .nav-call {
+      background: var(--chai); color: #fff;
+      padding: 10px 24px; border-radius: 50px;
+      text-decoration: none; font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-call:hover { background: var(--deep); transform: scale(1.04); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 48px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 70% 50%, #F2D5A8 0%, var(--milk) 70%);
+      z-index: 0;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+      background-image: repeating-linear-gradient(45deg, var(--chai) 0, var(--chai) 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+
+    .hero-left { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--chai);
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 32px; height: 2px; background: var(--chai);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      color: var(--deep);
+      margin-bottom: 8px;
+    }
+    h1 em { color: var(--chai); font-style: italic; }
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      font-style: italic; color: var(--muted);
+      margin-bottom: 32px;
+    }
+    .hero-desc {
+      font-size: 1.05rem; line-height: 1.8; color: var(--muted);
+      max-width: 440px; margin-bottom: 44px;
+    }
+    .hero-cta {
+      display: flex; gap: 16px; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--chai); color: #fff;
+      padding: 16px 36px; border-radius: 50px;
+      text-decoration: none; font-weight: 600; font-size: 1rem;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 24px rgba(198,122,60,0.35);
+    }
+    .btn-primary:hover { background: var(--deep); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(59,26,8,0.3); }
+    .btn-secondary {
+      border: 2px solid var(--chai); color: var(--chai);
+      padding: 14px 36px; border-radius: 50px;
+      text-decoration: none; font-weight: 600; font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: var(--chai); color: #fff; }
+
+    /* ── CUP ILLUSTRATION ── */
+    .hero-right {
+      position: relative; z-index: 1;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .cup-scene {
+      position: relative; width: 320px; height: 400px;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+    /* Steam wisps */
+    .steam-wrap { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; gap: 18px; }
+    .steam-waft {
+      width: 6px; border-radius: 50px;
+      background: linear-gradient(to top, rgba(198,122,60,0.25), transparent);
+      animation: rise 2.4s ease-in-out infinite, waft 2.4s ease-in-out infinite;
+    }
+    .steam-waft:nth-child(1) { height: 80px; animation-delay: 0s; }
+    .steam-waft:nth-child(2) { height: 100px; animation-delay: 0.6s; }
+    .steam-waft:nth-child(3) { height: 70px; animation-delay: 1.2s; }
+
+    .cup-svg { width: 100%; height: 100%; }
+
+    /* Tea leaves floating */
+    .leaf {
+      position: absolute; font-size: 1.4rem;
+      animation: floatLeaf 4s ease-in-out infinite;
+    }
+    .leaf-1 { top: 30px; right: 30px; animation-delay: 0s; }
+    .leaf-2 { bottom: 60px; left: 20px; animation-delay: 1.5s; font-size: 1rem; }
+    .leaf-3 { top: 120px; right: 10px; animation-delay: 0.8s; font-size: 1.1rem; }
+
+    /* ── BADGE STRIP ── */
+    .badges {
+      display: flex; gap: 28px; flex-wrap: wrap; margin-top: 48px;
+    }
+    .badge {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 500; color: var(--muted);
+    }
+    .badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--chai); flex-shrink: 0;
+      animation: shimmer 2s ease-in-out infinite;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      text-align: center; padding: 20px 0; position: relative;
+    }
+    .divider::before {
+      content: ''; display: block;
+      border-top: 1px solid rgba(198,122,60,0.2);
+      margin-bottom: -12px;
+    }
+    .divider span {
+      background: var(--milk);
+      padding: 0 20px;
+      font-size: 1.2rem;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 100px 48px;
+      background: var(--steam);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center;
+    }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--chai);
+      margin-bottom: 16px;
+    }
+    .about h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700; line-height: 1.2;
+      color: var(--deep); margin-bottom: 20px;
+    }
+    .about p {
+      font-size: 1rem; line-height: 1.9;
+      color: var(--muted); margin-bottom: 16px;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      margin-top: 40px;
+    }
+    .stat {
+      background: #fff; padding: 24px;
+      border-radius: 16px;
+      border-left: 4px solid var(--chai);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 900; color: var(--chai);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .about-img {
+      background: linear-gradient(135deg, #C67A3C 0%, #8B4513 100%);
+      border-radius: 24px;
+      height: 400px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(198,122,60,0.3);
+    }
+    .about-img-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem; color: rgba(255,255,255,0.15);
+      font-weight: 900; line-height: 1;
+      text-align: center;
+    }
+    .about-img-main {
+      position: absolute; font-size: 5rem; opacity: 0.9;
+    }
+    .about-img-tag {
+      position: absolute; bottom: 24px;
+      background: rgba(0,0,0,0.3);
+      color: rgba(255,255,255,0.9);
+      font-size: 0.8rem; letter-spacing: 2px;
+      padding: 8px 20px; border-radius: 30px;
+      text-transform: uppercase;
+    }
+
+    /* ── MENU ── */
+    .menu-section {
+      padding: 100px 48px;
+      background: var(--milk);
+    }
+    .section-header {
+      text-align: center; margin-bottom: 64px;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900; color: var(--deep);
+      margin-bottom: 12px;
+    }
+    .section-header p { font-size: 1rem; color: var(--muted); max-width: 480px; margin: 0 auto; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .menu-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 28px;
+      border: 1px solid rgba(198,122,60,0.1);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .menu-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: var(--chai); opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(198,122,60,0.15); }
+    .menu-card:hover::before { opacity: 1; }
+    .menu-icon { font-size: 2.5rem; margin-bottom: 16px; }
+    .menu-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--deep); margin-bottom: 8px;
+    }
+    .menu-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+    .menu-badge {
+      display: inline-block; margin-top: 16px;
+      background: var(--steam); color: var(--chai);
+      font-size: 0.75rem; font-weight: 600;
+      padding: 4px 14px; border-radius: 20px;
+    }
+
+    /* ── WHY US ── */
+    .why {
+      background: var(--deep);
+      padding: 100px 48px;
+      position: relative; overflow: hidden;
+    }
+    .why::before {
+      content: 'CHAI'; position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 20vw; font-weight: 900;
+      color: rgba(255,255,255,0.03);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none; white-space: nowrap;
+    }
+    .why .section-header h2 { color: #fff; }
+    .why .section-header p { color: rgba(255,255,255,0.5); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      max-width: 1000px; margin: 0 auto;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(198,122,60,0.2);
+      border-radius: 16px; padding: 32px 24px;
+      transition: background 0.2s;
+    }
+    .why-card:hover { background: rgba(198,122,60,0.1); }
+    .why-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 900;
+      color: var(--chai); opacity: 0.4; line-height: 1;
+      margin-bottom: 12px;
+    }
+    .why-card h3 { font-size: 1.1rem; font-weight: 600; color: #fff; margin-bottom: 10px; }
+    .why-card p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.8; }
+
+    /* ── CONTACT ── */
+    .contact {
+      padding: 100px 48px;
+      background: var(--steam);
+    }
+    .contact-inner {
+      max-width: 700px; margin: 0 auto;
+      text-align: center;
+    }
+    .contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900; color: var(--deep);
+      margin-bottom: 16px;
+    }
+    .contact p { font-size: 1rem; color: var(--muted); margin-bottom: 48px; line-height: 1.8; }
+
+    .contact-cards {
+      display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .contact-card {
+      background: #fff; border-radius: 20px; padding: 32px 36px;
+      box-shadow: 0 8px 32px rgba(198,122,60,0.1);
+      flex: 1; min-width: 220px; max-width: 300px;
+      text-decoration: none; color: inherit;
+      border: 1px solid rgba(198,122,60,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .contact-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(198,122,60,0.18); }
+    .contact-icon { font-size: 2rem; margin-bottom: 12px; }
+    .contact-card h4 { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .contact-card .contact-val { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--deep); }
+
+    .call-big {
+      background: var(--chai);
+      color: #fff;
+      padding: 28px 52px;
+      border-radius: 60px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 14px;
+      box-shadow: 0 12px 40px rgba(198,122,60,0.4);
+      transition: all 0.2s;
+    }
+    .call-big:hover { background: var(--deep); transform: scale(1.04); }
+    .call-big-pulse {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 0 rgba(255,255,255,0.5);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(255,255,255,0.6); }
+      70%  { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 32px 48px;
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+    footer strong { color: var(--chai); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links, .nav-call { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 90px 24px 60px; gap: 40px; }
+      .hero-right { display: none; }
+      .about { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+      .about-img { height: 260px; }
+      .menu-section, .why, .contact { padding: 60px 24px; }
+      .badges { gap: 16px; }
+      .contact-cards { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">CALL<span>TEA</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+918007718888" class="nav-call">📞 Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Straight from Assam's gardens to your cup</div>
+    <h1>The Finest<br/><em>Assam</em><br/>Tea ☕</h1>
+    <div class="hero-sub">— The best tea from Assam</div>
+    <p class="hero-desc">
+      Feel it in the very first sip — fresh leaves, the perfect milk, and that bold, rich taste that truly makes mornings worth waking up for. This isn't just tea, it's an experience.
+    </p>
+    <div class="hero-cta">
+      <a href="tel:+918007718888" class="btn-primary">
+        <span>📞</span> Call Now
+      </a>
+      <a href="#menu" class="btn-secondary">View Menu</a>
+    </div>
+    <div class="badges">
+      <div class="badge"><div class="badge-dot"></div> 100% Assam Leaves</div>
+      <div class="badge"><div class="badge-dot"></div> Freshly Brewed</div>
+      <div class="badge"><div class="badge-dot"></div> Home Delivery</div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="cup-scene">
+      <!-- Steam -->
+      <div class="steam-wrap" style="top:48px;">
+        <div class="steam-waft"></div>
+        <div class="steam-waft"></div>
+        <div class="steam-waft"></div>
+      </div>
+      <!-- SVG Cup -->
+      <svg class="cup-svg" viewBox="0 0 320 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Saucer -->
+        <ellipse cx="160" cy="340" rx="130" ry="18" fill="#C67A3C" opacity="0.18"/>
+        <ellipse cx="160" cy="338" rx="115" ry="12" fill="#C67A3C" opacity="0.35"/>
+        <!-- Cup body -->
+        <path d="M80 180 Q70 330 80 340 Q160 360 240 340 Q250 330 240 180 Z" fill="url(#cupGrad)"/>
+        <!-- Tea surface shimmer -->
+        <ellipse cx="160" cy="182" rx="80" ry="20" fill="url(#teaSurface)"/>
+        <!-- Cup rim -->
+        <ellipse cx="160" cy="180" rx="80" ry="22" fill="#E8955A" stroke="#C67A3C" stroke-width="2"/>
+        <!-- Handle -->
+        <path d="M240 220 Q290 220 290 270 Q290 320 240 310" stroke="#C67A3C" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <!-- Stripe decoration -->
+        <path d="M88 240 Q160 255 232 240" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <path d="M86 270 Q160 285 234 270" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <!-- Leaf on surface -->
+        <ellipse cx="140" cy="182" rx="10" ry="5" fill="#4A7C59" opacity="0.7" transform="rotate(-20 140 182)"/>
+        <ellipse cx="175" cy="178" rx="7" ry="3.5" fill="#4A7C59" opacity="0.5" transform="rotate(10 175 178)"/>
+
+        <defs>
+          <linearGradient id="cupGrad" x1="80" y1="180" x2="240" y2="340" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E8955A"/>
+            <stop offset="100%" stop-color="#A0521A"/>
+          </linearGradient>
+          <radialGradient id="teaSurface" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#D4872A"/>
+            <stop offset="100%" stop-color="#8B4513"/>
+          </radialGradient>
+        </defs>
+      </svg>
+      <!-- Floating leaves -->
+      <div class="leaf leaf-1">🍃</div>
+      <div class="leaf leaf-2">🌿</div>
+      <div class="leaf leaf-3">🍃</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span>🍵</span></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-label">Our Story</div>
+    <h2>From Assam's gardens<br/>to your cup</h2>
+    <p>
+      CALL TEA was born from a simple dream — that everyone should be able to enjoy authentic Assam tea from the comfort of their home. We source our leaves directly from premium tea gardens in Assam.
+    </p>
+    <p>
+      Every cup delivers a distinct aroma, a rich amber colour, and that natural depth of flavour found only in pure Assam tea.
+    </p>
+    <div class="about-stats">
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Pure Assam Leaves</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Fresh</div>
+        <div class="stat-label">Daily Fresh Brew</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Fast</div>
+        <div class="stat-label">Quick Delivery</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">❤️</div>
+        <div class="stat-label">Made with Love</div>
+      </div>
+    </div>
+  </div>
+  <div class="reveal" style="transition-delay:0.2s">
+    <div class="about-img">
+      <div class="about-img-text">CHAI<br/>CHAI<br/>CHAI</div>
+      <div class="about-img-main">☕</div>
+      <div class="about-img-tag">Assam Premium Blend</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-header reveal">
+    <div class="section-label">Our Menu</div>
+    <h2>A World of Tea</h2>
+    <p>A special cup for every mood — choose your perfect brew</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <div class="menu-icon">☕</div>
+      <h3>Strong Assam Tea</h3>
+      <p>Bold and robust, brewed from pure Assam CTC leaves. The first essential of every morning — served classic with milk and sugar.</p>
+      <span class="menu-badge">Bestseller ⭐</span>
+    </div>
+    <div class="menu-card reveal" style="transition-delay:0.1s">
+      <div class="menu-icon">🫚</div>
+      <h3>Masala Chai</h3>
+      <p>Ginger, cardamom, cinnamon, cloves — blended together for a warm hug in a cup. The best companion on a cold day.</p>
+      <span class="menu-badge">Must Try 🌶️</span>
+    </div>
+    <div class="menu-card reveal" style="transition-delay:0.2s">
+      <div class="menu-icon">🌿</div>
+      <h3>Ginger Tea</h3>
+      <p>Fresh ginger's zing paired with Assam's malt — clears the throat and lifts your mood in just one sip. Strong and health-boosting.</p>
+      <span class="menu-badge">Health Pick 💚</span>
+    </div>
+    <div class="menu-card reveal" style="transition-delay:0.3s">
+      <div class="menu-icon">🧉</div>
+      <h3>Special Cutting Chai</h3>
+      <p>Mumbai-style half cup with double the flavour — rich, concentrated, and creamy. Perfect for tea lovers who want an extra punch.</p>
+      <span class="menu-badge">Street Style 🔥</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-header reveal">
+    <div class="section-label" style="color:var(--chai)">Why Choose Us</div>
+    <h2>Why CALL TEA?</h2>
+    <p>Not just tea — a complete experience</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-num">01</div>
+      <h3>Authentic Assam Leaves</h3>
+      <p>We source directly from premium Assam tea gardens — no blending, no compromise.</p>
+    </div>
+    <div class="why-card reveal" style="transition-delay:0.1s">
+      <div class="why-num">02</div>
+      <h3>Freshly Brewed, Every Time</h3>
+      <p>Every order is brewed fresh on demand — no pre-made batches, no shortcuts.</p>
+    </div>
+    <div class="why-card reveal" style="transition-delay:0.2s">
+      <div class="why-num">03</div>
+      <h3>Quick Delivery</h3>
+      <p>When you need tea, it should arrive hot. Fast delivery, no long waits.</p>
+    </div>
+    <div class="why-card reveal" style="transition-delay:0.3s">
+      <div class="why-num">04</div>
+      <h3>Made with Passion</h3>
+      <p>Every cup is crafted with care — this isn't just a business, it's a calling.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-label">Place an Order</div>
+      <h2>One Call — And Your<br/>Tea Is On Its Way!</h2>
+      <p>
+        Contact Sunil Wagh directly — place a tea order, make a bulk inquiry, or simply have a chat about tea. We are always available!
+      </p>
+    </div>
+    <div class="contact-cards reveal">
+      <a href="tel:+918007718888" class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h4>Call / WhatsApp</h4>
+        <div class="contact-val">+91 80077 18888</div>
+      </a>
+      <div class="contact-card">
+        <div class="contact-icon">👤</div>
+        <h4>Contact Person</h4>
+        <div class="contact-val">Sunil Wagh</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <a href="tel:+918007718888" class="call-big">
+        <div class="call-big-pulse"></div>
+        Call Now — +91 80077 18888
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <strong>CALL TEA</strong> — The Finest Tea from Assam 🍵<br/>
+    Contact: <strong>Sunil Wagh</strong> &nbsp;|&nbsp; <a href="tel:+918007718888" style="color:var(--chai); text-decoration:none;">+91 80077 18888</a><br/>
+    <span style="font-size:0.78rem; opacity:0.5; margin-top:8px; display:block;">© 2025 Call Tea. Every conversation starts with a cup. ☕</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Hero animations on load
+  document.querySelectorAll('.hero-left > *').forEach((el, i) => {
+    el.style.animation = `fadeUp 0.8s ease ${i * 0.12}s both`;
+  });
+</script>
+
+</body>
+</html>
